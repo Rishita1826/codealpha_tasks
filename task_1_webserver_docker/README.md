@@ -65,3 +65,14 @@ For more details, see:
 - `docs/ARCHITECTURE.md`
 - `docs/OPERATIONS.md`
 - `docs/TROUBLESHOOTING.md`
+
+## Screenshots
+
+### Web Server Running in Browser
+![Web Server](screenshots/webpage_browser.png)
+
+### Container Status in Docker Desktop
+![Container Running](screenshots/running_docker_container.png)
+
+### Docker Image
+![Docker Image](screenshots/docker_image.png)

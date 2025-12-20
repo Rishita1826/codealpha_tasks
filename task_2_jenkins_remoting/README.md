@@ -93,4 +93,17 @@ To remove all data (clean reset):
 docker-compose down -v
 
 text
-undefined
+undefineds
+
+## Screenshots
+
+### All Agents Connected
+![Jenkins Nodes](screenshots/nodes_page.png)
+
+### Distributed Build Execution
+![Linux Agent Job](screenshots/linux_console.png)
+
+![Test Agent Job](screenshots/test_console.png)
+
+### Docker Environment
+![Docker Containers](screenshots/docker_containers.png)
