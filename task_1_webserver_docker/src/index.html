@@ -1,0 +1,229 @@
+<!-- task_1_webserver_docker/src/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CodeAlpha Docker Task - Rishita</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #050816;
+      --card: #0f172a;
+      --accent: #22c55e;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1e293b 0, #020617 55%, #000 100%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .card {
+      max-width: 720px;
+      width: 100%;
+      background: linear-gradient(145deg, #020617, #020617);
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow:
+        0 20px 60px rgba(15, 23, 42, 0.9),
+        0 0 0 1px rgba(15, 23, 42, 0.7);
+      padding: 2rem 2.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .glow {
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.08), transparent 50%),
+        radial-gradient(circle at 100% 0%, rgba(52, 211, 153, 0.08), transparent 50%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+      position: relative;
+      z-index: 1;
+    }
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
+    }
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.2;
+      margin-bottom: 0.8rem;
+      position: relative;
+      z-index: 1;
+    }
+    .highlight {
+      color: var(--accent);
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.4rem;
+      position: relative;
+      z-index: 1;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+      position: relative;
+      z-index: 1;
+    }
+    .pill {
+      padding: 0.8rem 0.9rem;
+      border-radius: 0.9rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.8);
+    }
+    .pill-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+    .pill-text {
+      font-size: 0.9rem;
+    }
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      margin-top: 0.6rem;
+      position: relative;
+      z-index: 1;
+    }
+    .status {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .status span {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .dot-green {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+    }
+    .buttons {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 0.55rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      color: var(--text);
+      background: rgba(15, 23, 42, 0.9);
+      text-decoration: none;
+      transition: all 0.16s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      border-color: rgba(34, 197, 94, 0.8);
+      color: #020617;
+      font-weight: 600;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.9);
+      border-color: rgba(148, 163, 184, 0.9);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 12px 30px rgba(34, 197, 94, 0.45);
+    }
+    @media (max-width: 640px) {
+      .card {
+        padding: 1.6rem 1.4rem;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="glow"></div>
+    <div class="badge">
+      <span class="badge-dot"></span>
+      CODEALPHA • TASK 1 • DOCKER
+    </div>
+    <h1>
+      Dockerized <span class="highlight">Nginx Web Server</span><br />
+      for Internship Project
+    </h1>
+    <p class="subtitle">
+      Static web server running inside a Docker container, showcasing containerization, lifecycle management, health checks, and DevOps‑style documentation.
+    </p>
+
+    <section class="grid">
+      <article class="pill">
+        <div class="pill-title">Author</div>
+        <div class="pill-text">Rishita • DevOps & Full‑Stack Enthusiast</div>
+      </article>
+      <article class="pill">
+        <div class="pill-title">Stack</div>
+        <div class="pill-text">Docker • Nginx (Alpine) • Static HTML</div>
+      </article>
+      <article class="pill">
+        <div class="pill-title">Concepts Covered</div>
+        <div class="pill-text">
+          Container lifecycle, image build, healthcheck, logs & troubleshooting, basic best practices.
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <div class="status">
+        <span><span class="dot-green"></span> Container status: healthy</span>
+        <span>Serving at: <strong>http://localhost:8080</strong></span>
+      </div>
+      <div class="buttons">
+        <a href="#" class="btn btn-primary">Deployed via Docker</a>
+        <a href="#" class="btn">codealpha_tasks / task_1</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
