@@ -1,6 +1,6 @@
 # codealpha_tasks
 
-# Task 1 – Web Server using Docker
+# Task 4 – Web Server using Docker
 
 This directory contains **TASK 1: Web Server using Docker** for the CodeAlpha internship. It implements an Nginx web server running inside a Docker container and serves a static HTML page.
 
