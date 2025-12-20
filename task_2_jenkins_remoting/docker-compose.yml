@@ -1,0 +1,46 @@
+services:
+  jenkins-controller:
+    build:
+      context: ./jenkins-controller
+      dockerfile: Dockerfile
+    container_name: jenkins-controller
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins-data:/var/jenkins_home
+    networks:
+      - jenkins-network
+    environment:
+      - JENKINS_ADMIN_ID=admin
+      - JENKINS_ADMIN_PASSWORD=admin123
+    restart: unless-stopped
+
+  jenkins-agent-linux:
+    build:
+      context: ./jenkins-agent
+      dockerfile: Dockerfile
+    container_name: jenkins-agent-linux
+    networks:
+      - jenkins-network
+    depends_on:
+      - jenkins-controller
+    restart: unless-stopped
+
+  jenkins-agent-test:
+    build:
+      context: ./jenkins-agent
+      dockerfile: Dockerfile
+    container_name: jenkins-agent-test
+    networks:
+      - jenkins-network
+    depends_on:
+      - jenkins-controller
+    restart: unless-stopped
+
+networks:
+  jenkins-network:
+    driver: bridge
+
+volumes:
+  jenkins-data:
